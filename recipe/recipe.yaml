@@ -14,14 +14,24 @@ source:
   sha256: ${{ sha256 }}
 
 build:
-  number: 2
-  skip: win
-  script: build.sh
+  number: 3
+  python:
+    entry_points:
+      - xstar-tools = xstar_tools.cli.main:main
+      - xstar-cpp = xstar_tools.cli.xstar_cpp:main
+      - xstar-xspec = xstar_tools.cli.native_exec:main_xstar_xspec
+      - xstar-xspec-initable = xstar_tools.cli.native_exec:main_xstar_xspec_initable
+      - xstar-xspec-table = xstar_tools.cli.native_exec:main_xstar_xspec_table
 
 requirements:
   build:
-    - ${{ compiler('cxx') }}
-    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - ${{ compiler('m2w64_cxx') }}
+        - ${{ stdlib('m2w64_c') }}
+      else:
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
     - make
     - pkgconf
   host:
