@@ -7,7 +7,7 @@ Home: https://github.com/xstar-tools/xstar-tools
 
 Package license: GPL-3.0-only
 
-Summary: Python/C++ tools for XSTAR atomic data and high-performance runtimes
+Summary: Tools for X-ray Photoionization Modeling and Spectral Analysis Using XSTAR Atomic Data
 
 Development: https://github.com/xstar-tools/xstar-tools
 
