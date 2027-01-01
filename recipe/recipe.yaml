@@ -14,14 +14,24 @@ source:
   sha256: ${{ sha256 }}
 
 build:
-  number: 2
-  skip: win
-  script: build.sh
+  number: 3
+  python:
+    entry_points:
+      - xstar-tools = xstar_tools.cli.main:main
+      - xstar-cpp = xstar_tools.cli.xstar_cpp:main
+      - xstar-xspec = xstar_tools.cli.native_exec:main_xstar_xspec
+      - xstar-xspec-initable = xstar_tools.cli.native_exec:main_xstar_xspec_initable
+      - xstar-xspec-table = xstar_tools.cli.native_exec:main_xstar_xspec_table
 
 requirements:
   build:
-    - ${{ compiler('cxx') }}
-    - ${{ stdlib('c') }}
+    - if: win
+      then:
+        - ${{ compiler('m2w64_cxx') }}
+        - ${{ stdlib('m2w64_c') }}
+      else:
+        - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
     - make
     - pkgconf
   host:
@@ -59,7 +69,7 @@ about:
   documentation: https://github.com/xstar-tools/xstar-tools/tree/main/docs
   license: GPL-3.0-only
   license_file: LICENSE
-  summary: Python/C++ tools for XSTAR atomic data and high-performance runtimes
+  summary: Tools for X-ray Photoionization Modeling and Spectral Analysis Using XSTAR Atomic Data
   description: |
     xstar-tools provides Python/C++ tools for XSTAR atomic data, and the native
     XSTAR runtime. The canonical scientific oracle remains FORTRAN XSTAR 2.59g.
